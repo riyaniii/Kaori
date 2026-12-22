@@ -1,0 +1,34 @@
+# Local build and run environment for macOS. See CONTRIBUTING.md.
+[workspace]
+name = "kaori"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "osx-64"]
+
+[dependencies]
+python = "3.13.*"
+pygobject = ">=3.50"
+gtk4 = "*"
+libadwaita = "*"
+adwaita-icon-theme = "*"
+librsvg = "*"
+glib = "*"
+gobject-introspection = "*"
+meson = ">=1.0"
+ninja = "*"
+pkg-config = "*"
+gettext = "*"
+openjdk = "21.*"
+httpx = "*"
+diskcache = "*"
+babel = "*"
+gql = ">=4"
+aiohttp = "*"
+websockets = "*"
+
+[pypi-dependencies]
+blueprint-compiler = ">=0.18.0"
+
+[tasks]
+setup = 'meson setup build --prefix="$CONDA_PREFIX"'
+build = { cmd = "meson install -C build", depends-on = ["setup"] }
+start = { cmd = "kaori", depends-on = ["build"] }

@@ -45,7 +45,8 @@
             "sources": [
                 {
                     "type": "dir",
-                    "path": "."
+                    "path": ".",
+                    "skip": [".pixi", "build"]
                 }
             ]
         }
