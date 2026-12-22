@@ -27,7 +27,7 @@ On macOS:
 brew install pixi git-lfs
 ```
 
-Restart your shell so `pixi` is on your `PATH`. Then, on either system:
+Restart your shell so `pixi` is on your `PATH`. Close any installed Kaori and then, on either system:
 
 ```sh
 git lfs install --local
@@ -38,12 +38,7 @@ pixi run start
 `pixi run start` builds, installs into the pixi environment and launches Kaori.
 Use `pixi run build` to build without launching.
 
-The local build uses port 4567 and, in local mode, the same data folder as a non-sandboxed Suwayomi install:
-`~/Library/Application Support/Tachidesk` on macOS and `~/.local/share/Tachidesk` on Linux.
-Close any installed Kaori and back up that folder first. On Linux, if the Flatpak is still running,
-`pixi run start` may just bring up its window instead of your build.
-
-### Linux limitations
+### Linux caveats
 
 - Saving passwords needs a Secret Service provider, such as GNOME Keyring or KWallet.
 - Preferences are stored in `~/.config/glib-2.0/settings/keyfile`, separately from an installed Kaori.
