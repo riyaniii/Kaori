@@ -1,0 +1,41 @@
+# Local build and run environment for Linux and macOS. See CONTRIBUTING.md.
+[workspace]
+name = "kaori"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "osx-64", "linux-64", "linux-aarch64"]
+
+[dependencies]
+python = "3.13.*"
+pygobject = ">=3.50"
+gtk4 = "*"
+libadwaita = "*"
+adwaita-icon-theme = "*"
+librsvg = "*"
+glib = "*"
+gobject-introspection = "*"
+meson = ">=1.0"
+ninja = "*"
+pkg-config = "*"
+gettext = "*"
+openjdk = "21.*"
+httpx = "*"
+diskcache = "*"
+babel = "*"
+gql = ">=4"
+aiohttp = "*"
+websockets = "*"
+
+[target.linux.dependencies]
+libsecret = "*"
+
+# conda-forge has no dconf, and without it GLib would not persist settings.
+[target.linux.activation.env]
+GSETTINGS_BACKEND = "keyfile"
+
+[pypi-dependencies]
+blueprint-compiler = ">=0.18.0"
+
+[tasks]
+setup = 'meson setup build --prefix="$CONDA_PREFIX"'
+build = { cmd = "meson install -C build", depends-on = ["setup"] }
+start = { cmd = "kaori", depends-on = ["build"] }

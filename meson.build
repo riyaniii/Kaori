@@ -17,5 +17,6 @@ subdir('po')
 gnome.post_install(
      glib_compile_schemas: true,
     gtk_update_icon_cache: true,
-  update_desktop_database: true,
+  # A missing tool makes `meson install` fail, and macOS and conda-forge do not ship it.
+  update_desktop_database: find_program('update-desktop-database', required: false).found(),
 )
