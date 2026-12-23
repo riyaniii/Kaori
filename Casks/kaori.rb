@@ -24,7 +24,11 @@ cask "kaori" do
   ]
 
   caveats <<~EOS
-    Kaori is not signed by Apple. If macOS refuses to open it, install with:
-      brew install --cask --no-quarantine kaori
+    Kaori is not signed or notarized by Apple. If macOS refuses to open it,
+    remove the quarantine attribute after installing:
+      xattr -dr com.apple.quarantine "#{appdir}/Kaori.app"
+
+    Alternatively, try opening the app once, then go to
+    System Settings → Privacy & Security and click "Open Anyway".
   EOS
 end
